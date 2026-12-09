@@ -253,7 +253,7 @@ pip install -e ".[all]"
 ```
 
 **Dependencies:**
-- Python >= 3.9
+- Python >= 3.10
 - sentence-transformers >= 2.2.0
 - umap-learn >= 0.5.3
 - hdbscan >= 0.8.33
@@ -275,14 +275,16 @@ Adds matplotlib, plotly, and seaborn for cluster visualization.
 meaningflow/
     __init__.py          # Public API: SemanticGraph, Cluster, GapCluster
     core.py              # SemanticGraph implementation
-    embeddings.py        # Sentence-BERT encoding
-    clustering.py        # UMAP reduction + HDBSCAN clustering
-    graph.py             # NetworkX graph construction
-    coverage.py          # Coverage gap analysis
+    embeddings.py        # Sentence-BERT encoding (earlier API, not exported)
+    graph.py             # Earlier graph API, not exported
+    coverage.py          # Earlier coverage API, not exported
+    demand.py            # Earlier demand mapping, not exported
     models.py            # Cluster and GapCluster dataclasses
     export/
         __init__.py
         neo4j.py         # Neo4j graph export
+tests/
+    test_core.py         # Synthetic embeddings with known topics, no model download
 notebooks/
     demo_coverage_gaps.ipynb
 data/

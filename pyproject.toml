@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meaningflow"
-version = "0.1.0"
+version = "0.2.0"
 description = "Semantic market modeling framework for understanding meaning propagation in AI-mediated systems"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [
     {name = "Bodhi8"}
 ]
@@ -28,10 +28,10 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Text Processing :: Linguistic",
 ]
@@ -64,6 +64,7 @@ all = ["meaningflow[viz,dev]"]
 Homepage = "https://github.com/Bodhi8/Meaning-Flow"
 Repository = "https://github.com/Bodhi8/Meaning-Flow"
 Issues = "https://github.com/Bodhi8/Meaning-Flow/issues"
+Changelog = "https://github.com/Bodhi8/Meaning-Flow/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -71,7 +72,7 @@ include = ["meaningflow*"]
 
 [tool.black]
 line-length = 88
-target-version = ["py39", "py310", "py311"]
+target-version = ["py310", "py311", "py312"]
 
 [tool.ruff]
 line-length = 88
