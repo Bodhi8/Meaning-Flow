@@ -241,6 +241,12 @@ class SemanticGraph:
             Square matrix of shape (n_clusters, n_clusters).
         """
         self._check_fitted("cluster_similarities")
+        return self._centroid_similarities()
+
+    def _centroid_similarities(self) -> np.ndarray:
+        """Cosine similarity between cluster centroids, usable during fit()."""
+        if not self.clusters:
+            return np.zeros((0, 0))
         centroids = np.array([c.centroid for c in self.clusters])
         norms = np.linalg.norm(centroids, axis=1, keepdims=True)
         normed = centroids / np.maximum(norms, 1e-10)
@@ -379,7 +385,7 @@ class SemanticGraph:
             )
 
         # Add edges where cosine similarity exceeds threshold
-        sim_matrix = self.cluster_similarities()
+        sim_matrix = self._centroid_similarities()
         for i, ci in enumerate(self.clusters):
             for j, cj in enumerate(self.clusters):
                 if i >= j:
